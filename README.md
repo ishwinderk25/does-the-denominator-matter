@@ -43,9 +43,6 @@ The notebook should execute from the first cell without errors. One consistency 
 
 ## Data sources
 
-
-## Data sources
-
 All financial and emissions inputs were transcribed from publicly available company reports. The page references below are PDF page numbers. The original reports are not redistributed in this repository; readers should consult the publishers' official investor-relations websites.
 
 | Company | Financial sources | Emissions source |
