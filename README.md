@@ -1,4 +1,4 @@
-# Carbon intensity of LVMH, Kering and Richemont: does the denominator change the story?
+# Does the Denominator Matter? Carbon Intensity of LVMH, Kering and Richemont
 
 A reproducible research dataset and Python notebook comparing revenue-based and alternative cost-based carbon intensity for LVMH, Kering and Richemont across two comparison periods, 2024 and 2025. It accompanies the working paper *Does the Denominator Matter? Carbon Intensity of LVMH, Kering and Richemont* (in preparation).
 
