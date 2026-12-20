@@ -43,15 +43,23 @@ The notebook should execute from the first cell without errors. One consistency 
 
 ## Data sources
 
-All figures are taken from the companies' published reports. Page numbers are PDF page numbers and are recorded in the workbook next to every input.
 
-| Company | Financial figures | Emissions |
+## Data sources
+
+All financial and emissions inputs were transcribed from publicly available company reports. The page references below are PDF page numbers. The original reports are not redistributed in this repository; readers should consult the publishers' official investor-relations websites.
+
+| Company | Financial sources | Emissions source |
 |---|---|---|
-| LVMH | Financial Documents, December 2024 and 2025 | Universal Registration Document 2025, p. 83 |
-| Kering | Financial Documents 2024 and 2025 | Universal Registration Document 2025, p. 207 |
-| Richemont | Annual Reports FY25 and FY26 | Non-Financial Report 2026, p. 25 (restated, excluding YNAP) |
+| LVMH | Financial Documents, December 2024 (p. 9) and December 2025 (pp. 9, 48) | Universal Registration Document 2025, p. 83 (2024 figure as restated) |
+| Kering | Financial Document 2024 (pp. 38, 42, 74, 75); Financial Document 2025 (pp. 40, 46, 83, 84) | Universal Registration Document 2025, p. 207 |
+| Richemont | Annual Report and Accounts FY25 (pp. 85, 88, 127); Annual Report and Accounts FY26 (pp. 13, 16, 54, including FY25 comparatives) | Non-Financial Report 2026, p. 25 (restated, excluding YOOX NET-A-PORTER) |
 
-The source documents are not redistributed here. Download them from each company's investor pages.
+Monetary values are in EUR millions and emissions are in tonnes of CO2-equivalent. The workbook records the source and page reference alongside each input.
+
+The validation checks compare calculated emissions totals with figures printed in the source reports. These checks confirm transcription against reported totals; they are not an independent audit or verification of the companies' emissions data.
+
+The financial and emissions reporting periods are not perfectly aligned across all companies. See Known limitations and the workbook's `Notes_Checks` sheet for details.
+
 
 ## Known limitations
 
