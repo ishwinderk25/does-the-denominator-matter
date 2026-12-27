@@ -1,76 +1,62 @@
-# Does the Denominator Matter? Carbon Intensity of LVMH, Kering and Richemont
+# Does the Denominator Matter?
 
-A reproducible research dataset and Python notebook comparing revenue-based and alternative cost-based carbon intensity for LVMH, Kering and Richemont across two comparison periods, 2024 and 2025. It accompanies the working paper *Does the Denominator Matter? Carbon Intensity of LVMH, Kering and Richemont* (in preparation).
+**Revenue-Based and Cost-Based Carbon Intensity of LVMH, Kering and Richemont, 2024–2025**
 
-**Status:** preparing first public release (v1.0). This is a three-company case study, not a statistical test.
+**Working Paper — Version 1.0 (2026)**
 
-## Question
+**Author:** Ishwinder Kaur  
+**DOI:** [https://doi.org/10.5281/zenodo.25689374](https://doi.org/10.5281/zenodo.25689374)  
+**Paper and release record:** [Zenodo](https://doi.org/10.5281/zenodo.25689374)
 
-Does the ranking of the three groups, or the size of the gaps between them, change when total emissions (Scope 1 + 2 + 3) are divided by revenue versus by the working-capital-adjusted cost-of-sales measures?
+## Overview
 
-## Method in brief
+This project examines whether the choice of financial denominator changes measured carbon intensity and the relative ranking of LVMH, Kering and Richemont across 2024 and 2025.
 
-- **Footprint** = Scope 1 + Scope 2 (location-based) + Scope 3, measured in tonnes CO2e.
-- **Revenue-based intensity** = total footprint / revenue, measured in tCO2e per EUR million.
-- **Baseline cost-based intensity (Spec 3)** = total footprint / (cost of sales + increase in inventories - increase in payables). This is an accounting-based, working-capital-adjusted cost-of-sales proxy, not a direct observation of supplier cash payments or physical production expenditure.
-- **Sensitivity (Spec 2)** adds total capital expenditure to the Spec 3 denominator. Total CapEx may include investments unrelated to production, so this specification is not interpreted as a pure production-cost measure.
-- The study applies an existing cost-based scaling approach to three luxury groups. It does not claim to invent the metric.
+The analysis compares revenue-based carbon intensity with alternative cost-based measures. The baseline cost denominator is a working-capital-adjusted cost-of-sales measure:
 
-## Files
+**COGS + increase in inventories − increase in payables**
 
-| File | What it is |
+A second specification adds total capital expenditure (CapEx).
+
+The emissions measure combines Scope 1, Scope 2 (location-based) and Scope 3 emissions.
+
+## Main finding
+
+The ranking remains unchanged across all seven measures examined in both comparison periods: Richemont has the lowest intensity, LVMH is in the middle, and Kering has the highest.
+
+However, the size of the differences between companies changes depending on the denominator. The paper also examines how cost-to-revenue ratios help explain these differences.
+
+This is a descriptive three-company case study, not a statistical or causal test.
+
+## Repository contents
+
+| File | Description |
 |---|---|
-| `Does_the_denominator_matter_Data_and_Calculations.xlsx` | Research inputs, source references and calculations in the `Study_2024_25` sheet |
-| `carbon_intensity_notebook.ipynb` | Recomputes everything from the raw inputs, checks it against the spreadsheet, adds ranks, gap analysis and a linear algebra section |
-| `study_results.csv` | Notebook output table |
-| `intensity_comparison.png` | Chart produced by the notebook |
-| `DATA_DICTIONARY.md` | Meaning of every column |
+| `Financial_ESG_Performance_Of_European_Luxury_Houses_v9.xlsx` | Excel workbook containing the study data and calculations |
+| `carbon_intensity_notebook.ipynb` | Python notebook for independent recalculation and validation |
+| `study_results.csv` | CSV output containing study results |
+| `DATA_DICTIONARY.md` | Description of the data and calculated fields |
+| `requirements.txt` | Python package requirements |
+| `CITATION.cff` | Citation metadata for the repository and associated paper |
+| `LICENCE` | Repository licence |
+| `.gitignore` | Files and folders excluded from version control |
 
-## How to run
-```
-python -m venv .venv
-.\.venv\Scripts\Activate.ps1
-python -m pip install -r requirements.txt
-python -m pip install ipykernel
-```
+## Reproducibility
 
-Open `carbon_intensity_notebook.ipynb` in VS Code, select the `.venv` Python environment as the notebook kernel, then choose **Restart and Run All**.
+The accompanying Python notebook independently recalculates the seven intensity measures and checks the results against the workbook. The paper reports agreement across all 42 intensity values and their corresponding 42 rankings.
 
-The notebook should execute from the first cell without errors. The notebook verifies agreement between the independently calculated results and the spreadsheet for all 42 intensity values (seven measures across six company-period observations), and checks all 42 corresponding rankings.
+Consult `DATA_DICTIONARY.md` for descriptions of the dataset and calculated fields.
 
+## Scope and limitations
 
+The analysis covers three luxury groups and two comparison periods. Reporting periods are not perfectly aligned, and financial and emissions reporting boundaries may differ. Scope 3 emissions dominate the reported footprints and rely substantially on estimates.
 
+The findings should therefore be interpreted as descriptive comparisons rather than evidence of causation or a universal ranking of companies.
 
-## Data sources
+## Citation
 
-All financial and emissions inputs were transcribed from publicly available company reports. The page references below are PDF page numbers. The original reports are not redistributed in this repository; readers should consult the publishers' official investor-relations websites.
-
-| Company | Financial sources | Emissions source |
-|---|---|---|
-| LVMH | Financial Documents, December 2024 (p. 9) and December 2025 (pp. 9, 48) | Universal Registration Document 2025, p. 83 (2024 figure as restated) |
-| Kering | Financial Document 2024 (pp. 38, 42, 74, 75); Financial Document 2025 (pp. 40, 46, 83, 84) | Universal Registration Document 2025, p. 207 |
-| Richemont | Annual Report and Accounts FY25 (pp. 85, 88, 127); Annual Report and Accounts FY26 (pp. 13, 16, 54, including FY25 comparatives) | Non-Financial Report 2026, p. 25 (restated, excluding YOOX NET-A-PORTER) |
-
-Monetary values are in EUR millions and emissions are in tonnes of CO2-equivalent. The workbook records the source and page reference alongside each input.
-
-The validation checks compare calculated emissions totals with figures printed in the source reports. These checks confirm transcription against reported totals; they are not an independent audit or verification of the companies' emissions data.
-
-The financial and emissions reporting periods are not perfectly aligned across all companies.
-
-
-## Known limitations
-
-- Three companies and two years: descriptive only.
-- Kering's 2025 financials exclude Kering Beauté, while its 2024 financials include it; the emissions boundary for 2025 is not yet confirmed.
-- Richemont (year ending 31 March) is paired with the other two groups' calendar years, giving about nine months of overlap.
-- Richemont's payables input is the change in current liabilities, not trade payables alone.
-- Depreciation inside cost of sales is not adjusted for, because none of the three groups discloses it.
-- Scope 3 is almost all of every footprint and is the least precisely measured scope.
-
-## Author
-
-Ishwinder Kaur, linkedin.com/in/ishwinderkaur25 .
+Kaur, I. (2026). *Does the Denominator Matter? Revenue-Based and Cost-Based Carbon Intensity of LVMH, Kering and Richemont, 2024–2025* (Version 1.0). Zenodo. https://doi.org/10.5281/zenodo.25689374
 
 ## Licence
 
-Code and notebook are intended to be released under the MIT License, subject to inclusion of the LICENSE file. The underlying company data remain attributable to their original published reports.
+See the `LICENCE` file for the repository's software licence. Data remain subject to the terms and attribution requirements of their original sources.
