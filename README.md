@@ -32,7 +32,7 @@ This is a descriptive three-company case study, not a statistical or causal test
 
 | File | Description |
 |---|---|
-| `Financial_ESG_Performance_Of_European_Luxury_Houses_v9.xlsx` | Excel workbook containing the study data and calculations |
+| `does_the_denominator_matter_data_and_calculations.xlsx` | Excel workbook containing the study data and calculations |
 | `carbon_intensity_notebook.ipynb` | Python notebook for independent recalculation and validation |
 | `study_results.csv` | CSV output containing study results |
 | `DATA_DICTIONARY.md` | Description of the data and calculated fields |
