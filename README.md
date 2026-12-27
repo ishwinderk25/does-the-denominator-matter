@@ -2,11 +2,11 @@
 
 A reproducible research dataset and Python notebook comparing revenue-based and alternative cost-based carbon intensity for LVMH, Kering and Richemont across two comparison periods, 2024 and 2025. It accompanies the working paper *Does the Denominator Matter? Carbon Intensity of LVMH, Kering and Richemont* (in preparation).
 
-**Status:** work in progress. This is a three-company case study, not a statistical test.
+**Status:** preparing first public release (v1.0). This is a three-company case study, not a statistical test.
 
 ## Question
 
-Does the ranking of the three groups, or the size of the gaps between them, change when total emissions (Scope 1 + 2 + 3) are divided by revenue versus by the cash cost of production?
+Does the ranking of the three groups, or the size of the gaps between them, change when total emissions (Scope 1 + 2 + 3) are divided by revenue versus by the working-capital-adjusted cost-of-sales measures?
 
 ## Method in brief
 
@@ -20,7 +20,7 @@ Does the ranking of the three groups, or the size of the gaps between them, chan
 
 | File | What it is |
 |---|---|
-| `Financial_ESG_Performance_Of_European_Luxury_Houses_v9.xlsx` | Verified inputs (sheet `Study_2024_25`), source page for every figure, and a validation log (`Notes_Checks`) |
+| `Does_the_denominator_matter_Data_and_Calculations.xlsx` | Research inputs, source references and calculations in the `Study_2024_25` sheet |
 | `carbon_intensity_notebook.ipynb` | Recomputes everything from the raw inputs, checks it against the spreadsheet, adds ranks, gap analysis and a linear algebra section |
 | `study_results.csv` | Notebook output table |
 | `intensity_comparison.png` | Chart produced by the notebook |
@@ -36,7 +36,7 @@ python -m pip install ipykernel
 
 Open `carbon_intensity_notebook.ipynb` in VS Code, select the `.venv` Python environment as the notebook kernel, then choose **Restart and Run All**.
 
-The notebook should execute from the first cell without errors. One consistency check should report that the notebook and spreadsheet agree on all 18 intensity values.
+The notebook should execute from the first cell without errors. The notebook verifies agreement between the independently calculated results and the spreadsheet for all 42 intensity values (seven measures across six company-period observations), and checks all 42 corresponding rankings.
 
 
 
@@ -55,7 +55,7 @@ Monetary values are in EUR millions and emissions are in tonnes of CO2-equivalen
 
 The validation checks compare calculated emissions totals with figures printed in the source reports. These checks confirm transcription against reported totals; they are not an independent audit or verification of the companies' emissions data.
 
-The financial and emissions reporting periods are not perfectly aligned across all companies. See Known limitations and the workbook's `Notes_Checks` sheet for details.
+The financial and emissions reporting periods are not perfectly aligned across all companies.
 
 
 ## Known limitations
