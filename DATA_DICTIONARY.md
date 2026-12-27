@@ -21,17 +21,35 @@ All money values are EUR millions. All emissions are tonnes CO2e.
 
 ## Derived in the notebook
 
-| Column | Formula ||---|---|
+| Column | Formula |
+|---|---|
 | footprint | s1 + s2_lb + s3 |
 | s12 | s1 + s2_lb |
-| out_spec3 | cogs + d_inv - d_pay (baseline cost base) |
+| out_spec3 | cogs + d_inv - d_pay |
 | out_spec2 | out_spec3 + capex |
 | int_rev | footprint / revenue |
+| int_cogs | footprint / cogs |
+| int_cogs_inv | footprint / (cogs + d_inv) |
 | int_spec3 | footprint / out_spec3 |
 | int_spec2 | footprint / out_spec2 |
 | s12_rev | s12 / revenue |
+| s12_spec3 | s12 / out_spec3 |
 | cost_share | out_spec3 / revenue |
-| rank_* | Rank within the slot, 1 = lowest intensity |
+| s3_share | s3 / footprint |
+
+## Ranking columns
+
+All rankings are calculated within each comparison slot. Rank 1 represents the lowest intensity.
+
+| Column | Measure |
+|---|---|
+| rank_rev | Scope 1+2+3 / revenue |
+| rank_cogs | COGS-only intensity |
+| rank_cogs_inv | COGS + inventory intensity |
+| rank_spec3 | Baseline cost intensity (Spec 3) |
+| rank_spec2 | Capex-augmented intensity (Spec 2) |
+| rank_s12_rev | Scope 1+2 / revenue |
+| rank_s12_spec3 | Scope 1+2 / baseline cost |
 
 ## Checks
 
