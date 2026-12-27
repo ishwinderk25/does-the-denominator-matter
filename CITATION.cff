@@ -1,0 +1,10 @@
+
+cff-version: 1.2.0
+message: "If you use this research, please cite it as follows."
+title: "Does the Denominator Matter? Revenue-Based and Cost-Based Carbon Intensity of LVMH, Kering and Richemont, 2024–2025"
+authors:
+  - family-names: Kaur
+    given-names: Ishwinder
+version: 1.0.0
+type: article
+repository-code: "https://github.com/ishwinderk25/does-the-denominator-matter"
